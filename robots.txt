@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://winter.centroippicopuntaala.it/sitemap.xml
