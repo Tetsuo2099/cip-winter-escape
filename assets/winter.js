@@ -185,6 +185,12 @@
     });
   }
 
+  // ── WhatsApp = contatto: evento Meta "Contact" (parte solo se il Pixel c'è, cioè dopo il consenso) ──
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="https://wa.me/"]');
+    if (a && window.fbq) fbq('track', 'Contact', { content_name: 'Winter Escape WhatsApp', content_category: WE.lang });
+  });
+
   // ── UTM: dall'URL → sessione → campi nascosti (serve a leggere i test A/B per richiesta) ──
   const CHIAVI = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
   const qs = new URLSearchParams(location.search);
