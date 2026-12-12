@@ -7,7 +7,7 @@
 
   // ── Header pieno dopo l'hero ──────────────────────────
   const testa = $('[data-testa]');
-  const suScroll = () => testa.classList.toggle('pieno', window.scrollY > window.innerHeight * 0.6);
+  const suScroll = () => testa && testa.classList.toggle('pieno', window.scrollY > window.innerHeight * 0.6);
   addEventListener('scroll', suScroll, { passive: true });
   suScroll();
 
@@ -20,10 +20,12 @@
 
     // CTA fissa mobile: visibile dopo l'hero, nascosta quando il modulo è a schermo
     const sticky = $('[data-sticky]'), hero = $('.hero'), modulo = $('#anfrage');
-    let oltreHero = false, suModulo = false;
-    const agg = () => sticky.classList.toggle('su', oltreHero && !suModulo);
-    new IntersectionObserver(([v]) => { oltreHero = !v.isIntersecting; agg(); }).observe(hero);
-    new IntersectionObserver(([v]) => { suModulo = v.isIntersecting; agg(); }).observe(modulo);
+    if (sticky && hero && modulo) {   // solo nella landing (la pagina privacy non li ha)
+      let oltreHero = false, suModulo = false;
+      const agg = () => sticky.classList.toggle('su', oltreHero && !suModulo);
+      new IntersectionObserver(([v]) => { oltreHero = !v.isIntersecting; agg(); }).observe(hero);
+      new IntersectionObserver(([v]) => { suModulo = v.isIntersecting; agg(); }).observe(modulo);
+    }
   } else {
     document.documentElement.classList.add('no-js');
   }
@@ -185,10 +187,12 @@
     });
   }
 
-  // ── WhatsApp = contatto: evento Meta "Contact" (parte solo se il Pixel c'è, cioè dopo il consenso) ──
+  // ── WhatsApp, telefono, mail = contatto: evento Meta "Contact" (solo se il Pixel c'è, cioè dopo il consenso) ──
   document.addEventListener('click', (e) => {
-    const a = e.target.closest('a[href^="https://wa.me/"]');
-    if (a && window.fbq) fbq('track', 'Contact', { content_name: 'Winter Escape WhatsApp', content_category: WE.lang });
+    const a = e.target.closest('a[href^="https://wa.me/"], a[href^="tel:"], a[href^="mailto:"]');
+    if (!a || !window.fbq) return;
+    const via = a.href.startsWith('tel:') ? 'Telefono' : a.href.startsWith('mailto:') ? 'Email' : 'WhatsApp';
+    fbq('track', 'Contact', { content_name: 'Winter Escape ' + via, content_category: WE.lang });
   });
 
   // ── UTM: dall'URL → sessione → campi nascosti (serve a leggere i test A/B per richiesta) ──
@@ -204,6 +208,7 @@
 
   // ── Modulo ───────────────────────────────────────────
   const form = $('[data-form]');
+  if (form) {   // solo nella landing
   const stato = $('.form__stato', form);
   const bottone = $('button[type=submit]', form);
   const M = WE.msg;
@@ -255,6 +260,8 @@
       bottone.disabled = false;
     }
   });
+
+  }
 
   // ── Consenso cookie: stessa logica e stessa chiave del sito (js/cookie.js), testi tradotti ──
   const CHIAVE = 'cip-consenso', PIXEL_ID = '2933320600326318', DURATA_GIORNI = 180, C = WE.ck;

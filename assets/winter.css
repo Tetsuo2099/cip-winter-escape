@@ -428,3 +428,15 @@ figcaption { font-size: 11.5px; font-weight: 500; letter-spacing: .2em; text-tra
 .temp__btn:hover, .temp__btn:focus-visible { background: var(--oro); border-color: var(--oro); color: var(--blu); }
 .rotta__nota { margin-top: 10px; }
 @media (max-width: 760px) { .testa__nav { gap: 12px; } .testa__lingua { padding: 12px 2px; letter-spacing: .14em; } }
+
+/* ── Pagina privacy (DE/EN/FR) ── */
+.pagina-legale .testa { position: sticky; }
+.legale { max-width: 76ch; padding-top: clamp(48px, 8vw, 96px); padding-bottom: clamp(64px, 10vw, 128px); }
+.legale h1 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 600; letter-spacing: -.03em; line-height: 1.1; margin-bottom: 12px; }
+.legale h2 { font-size: 1.15rem; font-weight: 600; margin: 40px 0 10px; scroll-margin-top: 96px; }
+.legale p, .legale li { font-size: 1rem; line-height: 1.65; }
+.legale p + p { margin-top: 12px; }
+.legale ul { list-style: disc; padding-left: 1.2em; display: grid; gap: 8px; margin-top: 8px; }
+.legale a { text-decoration: underline; text-underline-offset: 3px; }
+.legale code { font-size: .9em; background: rgba(25, 42, 67, .06); padding: 1px 5px; border-radius: 4px; }
+.legale__data { font-size: 14px !important; opacity: .7; margin-bottom: 24px; }
