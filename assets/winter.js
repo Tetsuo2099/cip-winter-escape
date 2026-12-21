@@ -232,8 +232,14 @@
     }
   });
 
+  // Anti-spam (17/12/2026): chiave fuori dall'HTML, campo trappola, tempo minimo, codice per il filtro Gmail del CIP.
+  const W3 = { k: ['4c8a471a1278', 'a294', '483d', 'c303', '02427e21'].reverse().join('-'), cod: 'CIP-K7QM' };
+  const inizio = Date.now();
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (form.querySelector('[name=botcheck]')?.checked || Date.now() - inizio < 3000) {
+      form.replaceChildren(Object.assign(document.createElement('p'), { textContent: M.f_ok_t })); return;
+    }
     const nonValidi = $$('input, select, textarea', form).filter((c) => !c.checkValidity());
     if (nonValidi.length) { nonValidi.forEach(segnaErrore); nonValidi[0].focus(); return; }
 
@@ -241,6 +247,7 @@
     stato.textContent = M.f_invio;
     try {
       const dati = Object.fromEntries(new FormData(form));
+      dati.access_key = W3.k; dati.codice_modulo = W3.cod;
       const r = await fetch(form.action, {
         method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify(dati),
