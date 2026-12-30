@@ -271,7 +271,7 @@
   }
 
   // ── Consenso cookie: stessa logica e stessa chiave del sito (js/cookie.js), testi tradotti ──
-  const CHIAVE = 'cip-consenso', PIXEL_ID = '2933320600326318', DURATA_GIORNI = 180, C = WE.ck;
+  const CHIAVE = 'cip-consenso', PIXEL_ID = '5245221472259732', DURATA_GIORNI = 180, C = WE.ck;
   const leggi = () => {
     try {
       const v = JSON.parse(localStorage.getItem(CHIAVE));
