@@ -277,8 +277,18 @@ figcaption { font-size: 11.5px; font-weight: 500; letter-spacing: .2em; text-tra
 .modulo { background: var(--verde); color: var(--crema); padding: var(--sez) 0; }
 .modulo__griglia { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(40px, 6vw, 112px); align-items: start; }
 .modulo__intro { position: sticky; top: 110px; }
-.modulo__contatti { margin-top: 40px; display: grid; gap: 8px; font-size: 15px; }
-.modulo__contatti a { text-decoration: none; border-bottom: 1px solid var(--linea-chiara); }
+.modulo__contatti { margin-top: 40px; display: grid; gap: 12px; max-width: 400px; font-size: 16px; }
+/* riquadri contatto: contorno bianco, al passaggio oro con scritta verde (richiesta di Juri, 30/12/2026) */
+.modulo__contatti a {
+  display: flex; align-items: center; gap: 16px; min-height: 60px; padding: 14px 20px;
+  border: 1px solid #fff; color: #fff; font-weight: 500; text-decoration: none;
+  transition: background .3s var(--ease), color .3s var(--ease), border-color .3s var(--ease);
+}
+.modulo__contatti span { min-width: 0; overflow-wrap: anywhere; }
+.ico { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.ico--pieno { fill: currentColor; stroke: none; }
+@media (hover: hover) { .modulo__contatti a:hover { background: var(--oro); border-color: var(--oro); color: var(--verde); } }
+.modulo__contatti a:focus-visible, .modulo__contatti a:active { background: var(--oro); border-color: var(--oro); color: var(--verde); }
 .form { display: grid; grid-template-columns: repeat(6, 1fr); gap: 26px 20px; }
 .campo { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 8px; border: 0; padding: 0; margin: 0; min-width: 0; }
 .campo--meta { grid-column: span 3; }
